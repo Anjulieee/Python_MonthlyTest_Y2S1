@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Add New Stock{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 mt-3" style="background-color: #fff0f5;">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center mb-4 text-dark fw-bold">Edit Stock</h3>
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold text-dark">Product Name</label>
+                        <input 
+                            type="text" 
+                            id="name"
+                            name="name" 
+                            class="form-control" 
+                            value="{{item.name}}"
+                        required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold text-dark">Brand</label>
+                        <input 
+                            type="text" 
+                            id="brand"
+                            name="brand" 
+                            class="form-control" 
+                            value="{{item.brand}}"
+                        required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold text-dark">Size</label>
+                        <input 
+                            type="text" 
+                            id="size"
+                            name="size"
+                            class="form-control" 
+                            value="{{item.size}}"
+                        required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold text-dark">Price</label>
+                        <input 
+                            type="text" 
+                            id="price"
+                            name="price" 
+                            class="form-control" 
+                            value="{{item.price}}"
+                        required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-semibold text-dark">Stocks</label>
+                        <textarea 
+                            id="stocks"
+                            name="stocks" 
+                            class="form-control" 
+                            rows="2"
+                            required>{{ item.stocks }}</textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-dark py-2">
+                            Confirm
+                        </button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html'%}{% block content %} 
+<div class="container mt-5 p-4 rounded" style="background-color: #fff0f3; max-width: 500px;"> 
+    <h2 class="mb-4 text-center fw-bold" style="color: #1f2126;">Add New Stocks</h2> 
+    <form action="" method="post" class="w-100"> 
+        {% csrf_token %} 
+        
+        <div class="mb-3"> 
+            <label class="form-label fw-bold" style="color: #1f2126;" for="">Product Name</label> 
+            <input class="form-control" placeholder="Enter product's name" type="text" value="{{item.name}}" name="name" required> 
+        </div>
+
+        <div class="mb-4"> 
+            <label class="form-label fw-bold" style="color: #1f2126;" for="">Brand</label> 
+            <input class="form-control" placeholder="Enter brand's name" type="text" name="brand" value="{{item.brand}}" required> 
+        </div> 
+        
+        <div class="mb-4"> 
+            <label class="form-label fw-bold" style="color: #1f2126;" for="">Size</label> 
+            <input class="form-control" placeholder="Enter sizes" type="text" name="size" value="{{item.size}}" required> 
+        </div>
+        
+        <div class="mb-4"> 
+            <label class="form-label fw-bold" style="color: #1f2126;" for="">Price</label> 
+            <input class="form-control" placeholder="Enter the price" type="text" name="price" value="{{item.price}}" required> 
+        </div>
+
+        <div class="mb-3"> 
+            <label class="form-label fw-bold" style="color: #1f2126;" for="">Stocks</label> 
+            <textarea class="form-control" placeholder="Enter your stocks" rows="2" name="stocks" required>{{item.stocks}}</textarea> 
+        </div> 
+
+        <div class="d-grid gap-2"> 
+            <input class="btn text-white fw-bold py-2" style="background-color: #1f2126;" type="submit" value="Add to Stocks"/> 
+            <a href="{% url 'dashboard'%}" class="btn btn-outline-secondary py-2" style="background-color: #fff0f3; border-color: #f7d6dc; color: #5a5a5a;">Cancel</a>
+        </div> 
+    </form> 
+</div>
+{% endblock content %}
